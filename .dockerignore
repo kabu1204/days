@@ -1,0 +1,15 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+**/node_modules
+**/dist
+packages/server/data
+e2e
+docs
+README.md
+Dockerfile
+compose.yaml
+*.log
+.DS_Store

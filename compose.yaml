@@ -1,0 +1,23 @@
+services:
+  days:
+    image: ghcr.io/kabu1204/days:latest
+    container_name: days
+    restart: unless-stopped
+    ports:
+      - "${DAYS_PORT:-8787}:8787"
+    environment:
+      TZ: Asia/Shanghai
+      DATA_DIR: /data
+      # 套上 HTTPS 反代后改为 1；纯内网 HTTP 临时测试可保持 0
+      COOKIE_SECURE: "0"
+      # 首次初始化前可设置一个随机口令，防止公网被抢先注册；初始化完成后可留空
+      SETUP_TOKEN: ""
+      MAX_UPLOAD_MB: "60"
+      # 可选：指定 /data/tiles/ 中的某个 .pmtiles 文件名；留空则自动使用第一个
+      MAP_TILES: ""
+    volumes:
+      # 部署到 TrueNAS 时，替换为实际的 ZFS Dataset 路径，例如：
+      # - /mnt/<pool>/apps/days/data:/data
+      # - /mnt/<pool>/backups/days:/backup
+      - ./data:/data
+      - ./backup:/backup
